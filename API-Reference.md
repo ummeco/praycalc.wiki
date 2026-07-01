@@ -37,9 +37,7 @@ Returns prayer times for a given location and date.
 
 **Example request:**
 
-```
-GET /api/times?lat=51.5074&lng=-0.1278&method=MWL
-```
+    GET /api/times?lat=51.5074&lng=-0.1278&method=MWL
 
 **Example response:**
 
@@ -103,5 +101,5 @@ Public API: 60 requests per minute per IP. For higher limits, contact us at [pra
 
 ## See Also
 
-- [[Features]] — full feature list
-- [Full API docs on praycalc.org](https://praycalc.org/api)
+*   \[\[Features]] — full feature list
+*   [Full API docs on praycalc.org](https://praycalc.org/api)

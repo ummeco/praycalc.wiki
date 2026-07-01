@@ -2,9 +2,9 @@
 
 ## Prerequisites
 
-- Node.js 22+
-- pnpm (`npm install -g pnpm`)
-- Flutter SDK (for mobile development)
+*   Node.js 22+
+*   pnpm (`npm install -g pnpm`)
+*   Flutter SDK (for mobile development)
 
 ## Web App
 

@@ -7,9 +7,10 @@ PrayCalc is available as a web app, iOS app, Android app, macOS app, Windows app
 Visit [praycalc.com](https://praycalc.com) in any browser. The site works as a Progressive Web App (PWA) — you can install it to your home screen for offline access.
 
 **Install as PWA:**
-- **Chrome / Edge:** click the install icon in the address bar
-- **Safari (iOS):** tap Share, then "Add to Home Screen"
-- **Firefox Android:** tap the menu, then "Install"
+
+*   **Chrome / Edge:** click the install icon in the address bar
+*   **Safari (iOS):** tap Share, then "Add to Home Screen"
+*   **Firefox Android:** tap the menu, then "Install"
 
 ## Mobile Apps
 
@@ -46,4 +47,4 @@ Prayer times work offline on both watches using the C core engine — no phone c
 
 ## Developer Setup
 
-See [[Getting Started]] for local development instructions.
+See \[\[Getting Started]] for local development instructions.

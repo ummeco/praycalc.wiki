@@ -2,7 +2,7 @@
 
 PrayCalc integrates with smart home platforms so your home responds to prayer times automatically. Turn off the TV at Fajr. Dim the lights during Isha. Play adhan through your smart speakers.
 
-Smart home features require an **Ummat+** subscription. See [[IAP]] for setup.
+Smart home features require an **Ummat+** subscription. See \[\[IAP]] for setup.
 
 ## Supported platforms
 
@@ -23,11 +23,11 @@ Automations are created and managed in the PrayCalc app — not in the home plat
 
 ## Setup
 
-1. Open PrayCalc > Settings > Smart Home
-2. Tap the platform you want to connect
-3. Follow the pairing flow (OAuth for HomeKit/Google/Alexa, API key for HASS)
-4. Configure your automations (which devices, which prayers, what action)
-5. Test — tap "Trigger now" to fire a test event
+1.  Open PrayCalc > Settings > Smart Home
+2.  Tap the platform you want to connect
+3.  Follow the pairing flow (OAuth for HomeKit/Google/Alexa, API key for HASS)
+4.  Configure your automations (which devices, which prayers, what action)
+5.  Test — tap "Trigger now" to fire a test event
 
 ## Available automation triggers
 
@@ -42,7 +42,7 @@ Automations are created and managed in the PrayCalc app — not in the home plat
 
 ## TV Command Center
 
-The TV Command Center is a separate Ummat+ feature that manages PrayCalc apps on Android TV and Fire TV devices from your phone. See the TV section in [[Features]] for the full feature list.
+The TV Command Center is a separate Ummat+ feature that manages PrayCalc apps on Android TV and Fire TV devices from your phone. See the TV section in \[\[Features]] for the full feature list.
 
 Pair a TV by going to Settings > Connect TV in the mobile app and scanning the QR code on screen.
 
@@ -54,6 +54,6 @@ Pair a TV by going to Settings > Connect TV in the mobile app and scanning the Q
 
 ## See Also
 
-- [[Features]] — full feature list
-- [[IAP]] — Ummat+ subscription setup
-- [[Installation]] — TV app installation and pairing
+*   \[\[Features]] — full feature list
+*   \[\[IAP]] — Ummat+ subscription setup
+*   \[\[Installation]] — TV app installation and pairing

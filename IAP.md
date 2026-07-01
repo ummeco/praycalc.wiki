@@ -12,11 +12,11 @@ StoreKit 2 is used for all purchase flows. It provides async/await APIs, automat
 
 ### Purchase flow
 
-1. App calls `IAPPlugin.loadProducts()` — returns available `Product` objects from StoreKit
-2. User taps purchase — app calls `IAPPlugin.purchase(productId)`
-3. StoreKit presents the payment sheet
-4. On success, `Transaction.currentEntitlement(for:)` is polled to verify entitlement
-5. App unlocks the feature and calls `Transaction.finish()` to clear the queue
+1.  App calls `IAPPlugin.loadProducts()` — returns available `Product` objects from StoreKit
+2.  User taps purchase — app calls `IAPPlugin.purchase(productId)`
+3.  StoreKit presents the payment sheet
+4.  On success, `Transaction.currentEntitlement(for:)` is polled to verify entitlement
+5.  App unlocks the feature and calls `Transaction.finish()` to clear the queue
 
 ### Restore purchases
 
@@ -38,11 +38,11 @@ Uses Google Play Billing Library (latest stable). All billing operations run on 
 
 ### Purchase flow
 
-1. App initialises `BillingClient` and calls `queryProductDetailsAsync()` to load SKUs
-2. User taps purchase — app calls `launchBillingFlow()` with a `BillingFlowParams`
-3. Google Play presents the payment sheet
-4. On purchase result, app calls `queryPurchasesAsync()` and acknowledges the purchase server-side
-5. Feature is unlocked and `BillingClient.acknowledgePurchase()` is called within 3 days (Google requirement)
+1.  App initialises `BillingClient` and calls `queryProductDetailsAsync()` to load SKUs
+2.  User taps purchase — app calls `launchBillingFlow()` with a `BillingFlowParams`
+3.  Google Play presents the payment sheet
+4.  On purchase result, app calls `queryPurchasesAsync()` and acknowledges the purchase server-side
+5.  Feature is unlocked and `BillingClient.acknowledgePurchase()` is called within 3 days (Google requirement)
 
 ### Restore purchases
 
@@ -56,17 +56,17 @@ Use the Google Play License Testing accounts (configured in Google Play Console 
 
 The following features require an active Ummat+ subscription:
 
-- Smart home prayer automations
-- TV Command Center (manage connected TVs)
-- Priority adhan notifications
-- Premium adhan voices
-- Ad-free experience
+*   Smart home prayer automations
+*   TV Command Center (manage connected TVs)
+*   Priority adhan notifications
+*   Premium adhan voices
+*   Ad-free experience
 
-See [[Smart-Home]] for the full smart home feature list.
+See \[\[Smart-Home]] for the full smart home feature list.
 
 ## See Also
 
-- [[Features]] — full feature list with status
-- [[Account-Deletion]] — deleting an account cancels active subscriptions
-- Apple documentation: [StoreKit 2](https://developer.apple.com/storekit/)
-- Google documentation: [Play Billing Library](https://developer.android.com/google/play/billing)
+*   \[\[Features]] — full feature list with status
+*   \[\[Account-Deletion]] — deleting an account cancels active subscriptions
+*   Apple documentation: [StoreKit 2](https://developer.apple.com/storekit/)
+*   Google documentation: [Play Billing Library](https://developer.android.com/google/play/billing)
