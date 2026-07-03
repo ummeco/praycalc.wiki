@@ -3,7 +3,7 @@
 ## Project Structure
 
     praycalc/
-    ├── web/                    praycalc.com (Next.js 15)
+    ├── web/                    praycalc.com (Astro)
     │   ├── app/                App Router pages and API routes
     │   │   ├── [country]/[state]/[city]/   city prayer times page
     │   │   ├── api/            API routes (prayers, search, geo, calendar PDF)
@@ -14,7 +14,7 @@
     │   ├── messages/           i18n translation files (8 languages)
     │   ├── public/             static assets (adhan audio, icons)
     │   └── tests/              Vitest unit + Playwright E2E
-    ├── org/                    praycalc.org (documentation, Next.js + MDX)
+    ├── org/                    praycalc.org (documentation, Astro + MDX)
     │   └── src/                docs pages and components
     ├── desktop/                menu bar / tray app (Tauri 2 + Vite + React 19)
     │   ├── src/                React frontend (tray popup UI)
@@ -32,8 +32,8 @@
 
 | Layer | Technology |
 | --- | --- |
-| Web frontend | Next.js 15, TypeScript, Tailwind CSS |
-| Mobile | Flutter (iOS + Android) |
+| Web frontend | Astro, TypeScript, Tailwind CSS |
+| Mobile | React Native + Expo (iOS + Android); Flutter archived (D-P2-PRAYCALC-RN) |
 | Calculation engine | `pray_calc_dart` (pure Dart, no dependencies) |
 | i18n | next-intl (EN, AR, TR, UR, ID, FR, BN, SO) |
 | PWA | Serwist (service worker, offline caching) |
@@ -67,8 +67,21 @@ Current release: [desktop-v1.1.1](https://github.com/ummeco/praycalc/releases/ta
 
 PrayCalc connects to the shared Ummat backend via GraphQL for:
 
-*   User authentication (shared SSO via Hasura Auth)
+*   User authentication (shared SSO via Hasura Auth at `auth.ummat.dev`)
 *   Settings sync across devices
 *   Saved cities and preferences
 
 API endpoint: `https://api.praycalc.com/v1/graphql`
+
+## Accounts & Entitlements
+
+Every surface (web, mobile, desktop) signs in against the shared Ummat backend and gets back a JWT. Free accounts get the full calculator on every surface. Ummat+ ($9.99/yr) unlocks the TV app and Smart Home integrations.
+
+Entitlement checks happen server-side, not in the client:
+
+*   The billing service converges the user's Hasura role (`plus`) with their subscription record on every Stripe/Apple/Google webhook.
+*   TV pairing writes are restricted to the `plus` role at the Hasura permission layer — a free account cannot insert a pairing row even by calling the API directly.
+*   Smart-home routes (Google Home / Alexa account linking, device and token issuance) run a `requirePlus` middleware that returns `402 ummat_plus_required` for non-Plus accounts.
+*   `/billing/checkout` returns `503 billing_disabled` while Stripe is unprovisioned for this account — no live charges happen yet.
+
+This keeps the client dumb: the web account island, the mobile "Pair TV" screen, and the desktop Account tab all just call the same endpoints and show whatever the backend says, instead of each surface re-implementing its own gate.
